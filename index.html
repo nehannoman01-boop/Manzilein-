@@ -1,0 +1,2673 @@
+<!doctype html>
+<html lang="en" data-hatch-color-scheme="light" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="6fddc0a2-4295-4991-928d-bfb3de3fa272";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"manzilein-treasure-hunt","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Manzilein — Treasure Hunt</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#160d06; --bg2:#201307; --card:#2a1a0b; --card2:#33200e;
+    --line:#4a3013; --cream:#f7ead2;
+    --muted:#cdb894; --gold:#e8b44a; --gold2:#f5cf7d; --red:#e4572e;
+    --green:#7fb069; --blue:#5aa9c9; --purple:#a678d8; --pink:#d86a92;
+    --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 520px at 50% -120px, #5a3410 0%, rgba(90,52,16,0) 62%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+    color:var(--cream);
+    font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:44px 0 8px}
+  .hero .series{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);font-weight:700}
+  .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.02;margin:.18em 0 .1em;color:var(--cream)}
+  .hero h1 .gold{color:var(--gold)}
+  .hero .sub{color:var(--muted);max-width:34rem;margin:0 auto;font-size:1.02rem}
+  .hero .sub strong{color:var(--cream)}
+  .sun{width:74px;height:38px;margin:18px auto 0;position:relative;overflow:hidden}
+  .sun::before{content:"";position:absolute;left:50%;bottom:-37px;width:74px;height:74px;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffe9b0,#e8b44a 55%,#c96a1e)}
+  .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+  .steps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);
+    border-radius:999px;color:var(--cream);text-decoration:none;background:rgba(42,26,11,.72);font-weight:650;font-size:.95rem}
+  .steps a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a1a05;font-size:.85rem}
+  .steps a.done b{background:var(--green);color:#10240c}
+  /* ---------- sections ---------- */
+  section{margin-top:44px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head .no{font-family:Georgia,serif;font-size:1.5rem;color:var(--gold)}
+  .sec-head h2{font-family:Georgia,serif;font-size:clamp(1.7rem,5.5vw,2.3rem);margin:0}
+  .sec-sub{color:var(--muted);margin:0 0 18px;max-width:40rem}
+  .panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px}
+  /* ---------- team + wheel ---------- */
+  .team-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+  .team-row label{width:100%;text-align:center;color:var(--muted);font-weight:650}
+  .team-row input{flex:1 1 240px;max-width:380px;min-height:52px;padding:10px 16px;border-radius:14px;
+    border:1.5px solid var(--line);background:#1c1107;color:var(--cream);font-size:1.1rem;text-align:center}
+  .team-row input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .wheel-zone{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:14px}
+  .wheel-holder{position:relative;width:min(84vw,380px);aspect-ratio:1}
+  .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;
+    border-left:15px solid transparent;border-right:15px solid transparent;border-top:26px solid var(--gold);
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+  #wheel{width:100%;height:100%;display:block;transition:transform 5.2s cubic-bezier(.12,.8,.08,1);
+    filter:drop-shadow(0 14px 28px rgba(0,0,0,.5))}
+  .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,#3d2712,#201307);border:3px solid var(--gold);
+    display:grid;place-items:center;text-align:center;font-family:Georgia,serif;color:var(--gold2);
+    font-size:clamp(.8rem,3.4vw,1rem);line-height:1.15;padding:6px;z-index:2}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
+    padding:13px 26px;font-weight:800;font-size:1.05rem;background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:#2a1a05;box-shadow:0 8px 20px rgba(232,180,74,.25)}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--line);box-shadow:none}
+  .btn.small{padding:9px 16px;font-size:.95rem;min-height:44px}
+  .spin-note{color:var(--muted);text-align:center;margin:0;max-width:30rem}
+  .won{display:none;text-align:center;border:1.5px solid var(--gold);border-radius:var(--radius);
+    padding:20px;background:rgba(232,180,74,.09);width:100%}
+  .won.show{display:block;animation:pop .45s ease}
+  .won .k{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--gold2);font-weight:800}
+  .won h3{font-family:Georgia,serif;font-size:2rem;margin:.15em 0;color:var(--gold2)}
+  .won p{margin:.2em auto;color:var(--cream);max-width:32rem}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  /* ---------- powers ---------- */
+  .group-title{margin:22px 0 10px;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+  .group-title:first-child{margin-top:0}
+  .power-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .power{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+  .power .tag{position:absolute;top:12px;right:12px;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+    padding:3px 9px;border-radius:999px;background:#1c1107;color:var(--gold2);border:1px solid var(--line)}
+  .power h3{margin:0 64px 4px 0;font-family:Georgia,serif;font-size:1.25rem}
+  .power p{margin:0;color:var(--muted);font-size:.96rem}
+  .power .dur{margin-top:10px;font-weight:800;color:var(--cream);font-size:.92rem}
+  .power.owned{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,180,74,.14),var(--card))}
+  .power .yours{display:none;margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--gold2)}
+  .power.owned .yours{display:block}
+  .inventory{margin-top:22px}
+  .inv-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#1c1107;border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .inv-item .info{flex:1 1 200px}
+  .inv-item .info b{font-family:Georgia,serif;font-size:1.15rem}
+  .inv-item .info span{display:block;color:var(--muted);font-size:.92rem}
+  .inv-empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+  .use-box{display:none;margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;padding:18px;background:rgba(232,180,74,.07)}
+  .use-box.show{display:block}
+  .use-box h3{margin:0 0 6px;font-family:Georgia,serif}
+  .use-box p{color:var(--muted);margin:0 0 12px}
+  .use-box input{width:100%;min-height:52px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);
+    background:#1c1107;color:var(--cream);font-size:1.05rem;margin-bottom:12px}
+  .use-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .effects{margin-top:18px;display:grid;gap:10px}
+  .effect{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 18px;
+    background:linear-gradient(90deg,rgba(228,87,46,.2),rgba(228,87,46,.06));border:1px solid #7a3a1c}
+  .effect .clock{font-family:Georgia,serif;font-size:1.7rem;min-width:92px;color:#ffb59a;font-variant-numeric:tabular-nums}
+  .effect b{display:block}
+  .effect span{color:var(--muted);font-size:.92rem}
+  .effect.done{background:rgba(127,176,105,.12);border-color:#3f5c33}
+  .effect.done .clock{color:#b7ddab;font-size:1.1rem}
+  .host-row{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+  /* ---------- quiz ---------- */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .rule .rn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);
+    color:#2a1a05;font-weight:800;margin-bottom:8px}
+  .rule p{margin:0;color:var(--muted)}
+  .rule strong{color:var(--cream)}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{display:inline-block;padding:5px 13px;border-radius:999px;border:1px solid var(--line);
+    background:#1c1107;font-weight:750;font-size:.9rem}
+  .chip.gold{color:var(--gold2);border-color:var(--gold)}
+  .segs{display:flex;gap:5px;margin:6px 0 18px}
+  .segs i{flex:1;height:8px;border-radius:99px;background:#3a2612}
+  .segs i.ok{background:var(--green)} .segs i.bad{background:var(--red)} .segs i.now{background:var(--gold)}
+  .q-name{color:var(--gold2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  .q-text{font-family:Georgia,serif;font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.35;margin:8px 0 20px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:16px;min-height:64px;
+    background:#1c1107;border:1.5px solid var(--line);color:var(--cream);font-size:1.05rem;font-weight:650}
+  .opt .letter{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;
+    background:var(--card2);border:1.5px solid var(--line);font-weight:800;color:var(--gold2)}
+  .opt:hover{border-color:var(--gold)}
+  .opt.correct{border-color:var(--green);background:rgba(127,176,105,.16)}
+  .opt.wrong{border-color:var(--red);background:rgba(228,87,46,.16);opacity:.75}
+  .opt[disabled]{cursor:default}
+  .feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 18px;font-weight:700}
+  .feedback.show{display:block}
+  .feedback.good{background:rgba(127,176,105,.16);border:1px solid #3f5c33}
+  .feedback.bad{background:rgba(228,87,46,.14);border:1px solid #7a3a1c}
+  .attempts{color:var(--muted);font-size:.92rem;margin-top:12px}
+  .center{text-align:center}
+  .big-emoji-free{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3.2rem);margin:.1em 0}
+  .punish-clock{font-family:Georgia,serif;font-size:4.4rem;line-height:1;color:#ffb59a;font-variant-numeric:tabular-nums;margin:10px 0}
+  .bar{height:12px;border-radius:99px;background:#3a2612;overflow:hidden;max-width:420px;margin:14px auto 20px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:100%;transition:width .25s linear}
+  .level-card{text-align:center;padding:14px 0 6px}
+  .level-card .k{letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);font-weight:800}
+  .level-card h3{font-family:Georgia,serif;font-size:2.4rem;margin:.1em 0}
+  .level-card p{color:var(--muted);max-width:30rem;margin:0 auto 20px}
+  .score-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+  .score-cell{background:#1c1107;border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:130px}
+  .score-cell b{display:block;font-family:Georgia,serif;font-size:1.7rem;color:var(--gold2)}
+  .score-cell span{color:var(--muted);font-size:.88rem}
+  .loc{border:1.5px dashed var(--gold);border-radius:16px;padding:18px;margin:18px auto;max-width:460px;background:rgba(232,180,74,.07)}
+  .loc .k{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:var(--gold2);font-weight:800}
+  .loc .place{font-family:Georgia,serif;font-size:2rem;margin:4px 0}
+  .code-input{width:min(320px,100%);min-height:64px;text-align:center;font-size:1.7rem;letter-spacing:.35em;
+    border-radius:16px;border:1.5px solid var(--line);background:#1c1107;color:var(--cream);padding:10px 10px 10px 24px}
+  .code-input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .hidden{display:none !important}
+  .shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  /* ---------- github / footer ---------- */
+  .gh ol{margin:0;padding-left:22px;color:var(--muted)}
+  .gh li{margin:8px 0}
+  .gh strong,.gh code{color:var(--cream)}
+  .gh code{background:#1c1107;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.92em}
+  footer{text-align:center;color:var(--muted);margin-top:52px;font-size:.92rem}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #wheel{transition-duration:.01s}
+    .confetti{display:none}
+    .won.show,.shake{animation:none}
+  }
+</style>
+  <style data-hatch-cvm-bundle="" nonce=""></style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="series">Gulshan-e-Noor REC · Morning Momentum</div>
+    <h1>Manzilein<br><span class="gold">Treasure Hunt</span></h1>
+    <p class="sub">One hunt, four stages: <strong>spin the wheel</strong> for your team's superpower,
+      use it wisely against rival teams, then crack the <strong>12-question quiz</strong> to reach the treasure.</p>
+    <div class="sun" aria-hidden="true"></div>
+    <nav class="steps" aria-label="Hunt stages">
+      <a href="#spin" id="navSpin" class="done"><b>1</b> Spin the Wheel</a>
+      <a href="#powers" id="navPowers"><b>2</b> Superpowers</a>
+      <a href="#quiz" id="navQuiz"><b>3</b> The Quiz</a>
+      <a href="#treasure" id="navTreasure"><b>4</b> The Treasure</a>
+    </nav>
+  </header>
+
+  <!-- ============ 1 · SPIN ============ -->
+  <section id="spin">
+    <div class="sec-head"><span class="no">1</span><h2>Spin the Wheel</h2></div>
+    <p class="sec-sub">Every team starts the hunt with <strong>one superpower</strong>. Write your team name,
+      spin once, and whatever the wheel lands on is yours for the whole hunt.</p>
+    <div class="panel">
+      <div class="team-row">
+        <label for="teamName">Your team name</label>
+        <input id="teamName" type="text" maxlength="40" placeholder="e.g. Team Falcons" autocomplete="off">
+      </div>
+      <div class="wheel-zone">
+        <div class="wheel-holder">
+          <div class="pointer" aria-hidden="true"></div>
+          <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Superpower wheel with 7 powers" style="transform: rotate(2456.67deg);"><path d="M200 200 L200.0 4.0 A196 196 0 0 1 353.2 77.8 Z" fill="#7fb069" stroke="#160d06" stroke-width="3"><text x="257.8" y="79.9" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(25.7 257.8 79.9)">Swap</text><path d="M200 200 L353.2 77.8 A196 196 0 0 1 391.1 243.6 Z" fill="#5aa9c9" stroke="#160d06" stroke-width="3"><text x="329.9" y="170.3" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(77.1 329.9 170.3)">Freeze</text><path d="M200 200 L391.1 243.6 A196 196 0 0 1 285.0 376.6 Z" fill="#e8b44a" stroke="#160d06" stroke-width="3"><text x="304.2" y="283.1" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(308.6 304.2 283.1)">Skip</text><path d="M200 200 L285.0 376.6 A196 196 0 0 1 115.0 376.6 Z" fill="#a678d8" stroke="#160d06" stroke-width="3"><text x="200.0" y="333.3" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(360.0 200.0 333.3)">Poison</text><path d="M200 200 L115.0 376.6 A196 196 0 0 1 8.9 243.6 Z" fill="#d86a92" stroke="#160d06" stroke-width="3"><text x="95.8" y="283.1" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(411.4 95.8 283.1)">Illusion</text><path d="M200 200 L8.9 243.6 A196 196 0 0 1 46.8 77.8 Z" fill="#e4572e" stroke="#160d06" stroke-width="3"><text x="70.1" y="170.3" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(282.9 70.1 170.3)">Snap</text><path d="M200 200 L46.8 77.8 A196 196 0 0 1 200.0 4.0 Z" fill="#b03a2e" stroke="#160d06" stroke-width="3"><text x="142.2" y="79.9" fill="#1c1107" font-size="21" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(334.3 142.2 79.9)">Doom</text><circle cx="200" cy="200" r="196" fill="none" stroke="#e8b44a" stroke-width="5"></circle></path></path></path></path></path></path></path></svg>
+          <div class="hub">Manzilein<br>Wheel</div>
+        </div>
+        <button class="btn" id="spinBtn" type="button" disabled="">Power claimed</button>
+        <p class="spin-note" id="spinNote">Your power is saved below in Superpowers — unleash it whenever the moment is right.</p>
+        <div class="won show" id="wonBox" aria-live="polite">
+          <div class="k" id="wonKicker">Your team won</div>
+          <h3 id="wonName">Time Freeze</h3>
+          <p id="wonDesc">Freeze time for everyone — every other team stops where they are. Only the person who used it may keep moving.</p>
+          <p id="wonDur" style="font-weight:800;color:var(--gold2)">Effect lasts 5 minutes · Positive power</p>
+          <p style="margin-top:14px">
+            <a class="btn small" href="#powers" style="text-decoration:none">See my powers</a>
+            <a class="btn small ghost" href="#quiz" style="text-decoration:none">Go to the quiz</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · POWERS ============ -->
+  <section id="powers">
+    <div class="sec-head"><span class="no">2</span><h2>Superpowers</h2></div>
+    <p class="sec-sub">Hold your power until the perfect moment — then use it right here against another team.
+      Timed powers start a live countdown the moment they are unleashed. A power can be used only once.</p>
+
+    <div id="powerCatalog"><div class="group-title">Positive powers</div><div class="power-grid"><article class="power"><span class="tag">10 min</span><h3>Swap</h3><p>Swap any one player of your team with a player from another team.</p><div class="dur">Effect lasts 10 minutes</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article><article class="power owned"><span class="tag">5 min</span><h3>Time Freeze</h3><p>Freeze time for everyone — every other team stops where they are. Only the person who used it may keep moving.</p><div class="dur">Effect lasts 5 minutes</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article><article class="power"><span class="tag">Instant</span><h3>Skip the Step</h3><p>Skip any one step of the game completely — no questions asked.</p><div class="dur">Instant — use once</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article></div><div class="group-title">Attack powers</div><div class="power-grid"><article class="power"><span class="tag">3 min</span><h3>Poison</h3><p>Poison another team — they cannot use their hands at all while it lasts.</p><div class="dur">Effect lasts 3 minutes</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article><article class="power"><span class="tag">Instant</span><h3>Illusion</h3><p>Create a fake station somewhere in the game to distract and mislead the other teams.</p><div class="dur">Instant — use once</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article><article class="power"><span class="tag">Instant</span><h3>Infinity Snap</h3><p>Capture any one specific person from another team. Mentors cannot be captured.</p><div class="dur">Instant — use once</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article></div><div class="group-title">Special power</div><div class="power-grid"><article class="power"><span class="tag">3 min</span><h3>Doom's Blast</h3><p>Temporarily knock down any one team — they must stop everything and stay down.</p><div class="dur">Effect lasts 3 minutes</div><div class="yours">★ YOUR TEAM HAS THIS POWER</div></article></div></div>
+
+    <div class="inventory">
+      <div class="group-title">Your team's powers</div>
+      <div id="inventoryList"><div class="inv-item"><div class="info"><b>Time Freeze</b><span>Effect lasts 5 minutes · Positive power</span></div><button type="button" class="btn small">Use on a team</button></div></div>
+      <div class="use-box show" id="useBox">
+        <h3 id="useTitle">Unleash Time Freeze</h3>
+        <p id="useDesc">Freeze time for everyone — every other team stops where they are. Only the person who used it may keep moving. (Effect lasts 5 minutes.) This uses up the power — there is no undo.</p>
+        <label id="useLabel" for="useTarget" style="font-weight:700;display:block;margin-bottom:8px">Who is announcing the freeze? (host confirms)</label>
+        <input id="useTarget" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Host announcement">
+        <div class="use-actions">
+          <button class="btn" id="useConfirm" type="button">Unleash it</button>
+          <button class="btn ghost" id="useCancel" type="button">Not yet</button>
+        </div>
+      </div>
+      <div class="effects" id="effects" aria-live="polite"></div>
+      <div class="host-row">
+        <span>Host only — a Secret Agent rewarded your team?</span>
+        <button class="btn small ghost" id="extraSpinBtn" type="button">Grant an extra spin</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · QUIZ ============ -->
+  <section id="quiz">
+    <div class="sec-head"><span class="no">3</span><h2>The Quiz</h2></div>
+    <p class="sec-sub">Round 3 of the hunt, for Classes 4–7 teams and their mentors. Twelve questions,
+      three levels — Level 1, Level 2 and the Final Level, four questions each. Nobody knows the answers,
+      not even the mentors.</p>
+
+    <div class="rules">
+      <div class="rule"><span class="rn">1</span><p><strong>Two attempts per question.</strong> A wrong answer does not move you on — you stay and try once more.</p></div>
+      <div class="rule"><span class="rn">2</span><p><strong>Two wrong = FAILED.</strong> The whole team, mentors included, stands on <strong>one leg for 60 seconds</strong>.</p></div>
+      <div class="rule"><span class="rn">3</span><p><strong>Pass mark is 60%.</strong> At least <strong>8 of 12 correct</strong> and your team PASSES — only then is the treasure's location revealed.</p></div>
+      <div class="rule"><span class="rn">4</span><p><strong>Finishing is not unlocking.</strong> At the treasure you must still crack a <strong>6-character code</strong> — capitals, small letters and numbers all matter. Two attempts only.</p></div>
+    </div>
+
+    <div class="panel" id="quizPanel">
+      <!-- start -->
+      <div id="quizStart" class="center">
+        <div class="q-name">Round 3 · 12 questions · 3 levels</div>
+        <p class="q-text" style="margin-bottom:8px">Ready, team?</p>
+        <p style="color:var(--muted);max-width:30rem;margin:0 auto 20px" id="quizStartNote">Your team has its superpower. Twelve questions, two attempts each — 8 correct to pass.</p>
+        <button class="btn" id="quizStartBtn" type="button">Start the Quiz</button>
+      </div>
+
+      <!-- level intro -->
+      <div id="levelArea" class="level-card hidden">
+        <div class="k" id="levelKicker"></div>
+        <h3 id="levelTitle"></h3>
+        <p id="levelText"></p>
+        <button class="btn" id="levelBtn" type="button"></button>
+      </div>
+
+      <!-- question -->
+      <div id="qArea" class="hidden">
+        <div class="quiz-top">
+          <span class="chip gold" id="qChip"></span>
+          <span class="chip" id="scoreChip"></span>
+        </div>
+        <div class="segs" id="segs" aria-hidden="true"></div>
+        <div class="q-name" id="qName"></div>
+        <p class="q-text" id="qText"></p>
+        <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="attempts" id="attempts"></div>
+        <div class="center" style="margin-top:18px">
+          <button class="btn hidden" id="nextBtn" type="button">Next question →</button>
+        </div>
+      </div>
+
+      <!-- punishment -->
+      <div id="punishArea" class="center hidden">
+        <div class="q-name" style="color:#ffb59a">Question failed</div>
+        <p class="big-emoji-free">One leg. Whole team.</p>
+        <p style="color:var(--muted);max-width:30rem;margin:0 auto">Mentors too — stand on one leg until the timer ends. No sitting, no leaning!</p>
+        <div class="punish-clock" id="punishClock">1:00</div>
+        <div class="bar"><i id="punishBar"></i></div>
+        <button class="btn" id="punishDoneBtn" type="button" disabled="">Punishment complete →</button>
+      </div>
+
+      <!-- result -->
+      <div id="resultArea" class="center hidden">
+        <div class="q-name" id="resultKicker">Quiz complete</div>
+        <p class="big-emoji-free" id="resultTitle"></p>
+        <p style="color:var(--muted);max-width:32rem;margin:0 auto" id="resultText"></p>
+        <div class="score-row">
+          <div class="score-cell"><b id="resSolved">0 / 12</b><span>questions correct</span></div>
+          <div class="score-cell"><b id="resPct">0%</b><span>correct · 60% to pass</span></div>
+          <div class="score-cell"><b id="resFailed">0</b><span>failed questions</span></div>
+        </div>
+        <div id="passBlock" class="hidden">
+          <div class="loc">
+            <div class="k">Treasure location revealed</div>
+            <div class="place" id="treasurePlace"></div>
+            <div style="color:var(--muted)">Head there together — then enter the code below.</div>
+          </div>
+          <a class="btn" href="#treasure" style="text-decoration:none">Go to the treasure ↓</a>
+        </div>
+        <div id="failBlock" class="hidden">
+          <p style="color:var(--muted)">The treasure's location stays hidden. Return to the Pavilion and report to your hosts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · TREASURE ============ -->
+  <section id="treasure">
+    <div class="sec-head"><span class="no">4</span><h2>The Treasure</h2></div>
+    <p class="sec-sub">Only passing teams reach this step. At the treasure's location you will find a
+      6-character code — type it exactly as written. Capital and small letters are different, and it may
+      contain numbers. You get <strong>2 attempts</strong>.</p>
+    <div class="panel center" id="treasurePanel">
+      <div id="codeLocked">
+        <p class="big-emoji-free" style="font-size:2rem">Locked</p>
+        <p style="color:var(--muted);max-width:30rem;margin:0 auto">Pass the quiz with 60% or more to unlock this step and learn where the treasure hides.</p>
+      </div>
+      <div id="codeArea" class="hidden">
+        <div class="q-name">Enter the 6-character code</div>
+        <p style="color:var(--muted)">Case-sensitive — <strong style="color:var(--cream)">A</strong> and <strong style="color:var(--cream)">a</strong> are not the same.</p>
+        <p><input class="code-input" id="codeInput" type="text" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="••••••" aria-label="6-character treasure code"></p>
+        <div class="feedback" id="codeFeedback" aria-live="polite" style="max-width:420px;margin-left:auto;margin-right:auto"></div>
+        <p class="attempts" id="codeAttempts"></p>
+        <button class="btn" id="codeBtn" type="button">Unlock the Treasure</button>
+      </div>
+      <div id="unlockedArea" class="hidden">
+        <p class="big-emoji-free" style="color:var(--gold2)">TREASURE UNLOCKED!</p>
+        <p style="color:var(--muted);max-width:30rem;margin:0 auto" id="unlockedText">
+          Your team cracked the code. Claim the treasure and celebrate — then head back to the Pavilion for the prize ceremony.</p>
+      </div>
+      <div id="codeFailArea" class="hidden">
+        <p class="big-emoji-free" style="color:#ffb59a">Task Failed</p>
+        <p style="color:var(--muted);max-width:30rem;margin:0 auto">Both code attempts are used up. The treasure stays locked —
+          return to the Pavilion and report to your hosts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GITHUB ============ -->
+  <section id="github" class="gh">
+    <div class="sec-head"><span class="no">★</span><h2>Put It Live on GitHub</h2></div>
+    <p class="sec-sub">This whole hunt — wheel, powers, quiz and treasure — is a single
+      <code>index.html</code> file with nothing else to install. That makes it perfect for GitHub Pages:</p>
+    <div class="panel">
+      <ol>
+        <li>Download this file with the button below (it saves as <code>index.html</code>).</li>
+        <li>On GitHub, create a new repository — for example <code>manzilein-treasure-hunt</code>.</li>
+        <li>Upload <code>index.html</code> to the repository (Add file → Upload files).</li>
+        <li>Open <strong>Settings → Pages</strong>, set Source to <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/ (root)</strong>, and save.</li>
+        <li>After a minute your hunt is live at <code>https://&lt;your-username&gt;.github.io/manzilein-treasure-hunt/</code> — share that link with every team.</li>
+      </ol>
+      <p style="margin:18px 0 0"><button class="btn" id="downloadBtn" type="button">Download index.html</button></p>
+    </div>
+  </section>
+
+  <footer>Manzilein · Morning Momentum · Gulshan-e-Noor REC — may the best team find the treasure.</footer>
+</div>
+
+
+<script data-hatch-cvm-bundle="" nonce="">(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+(function () {
+  "use strict";
+
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var POWERS = [{
+    id: 'swap',
+    name: 'Swap',
+    short: 'Swap',
+    group: 'Positive',
+    color: '#7fb069',
+    desc: 'Swap any one player of your team with a player from another team.',
+    minutes: 10,
+    durText: 'Effect lasts 10 minutes',
+    targetLabel: 'Which team are you swapping with?',
+    targetPh: 'e.g. Team Eagles',
+    unleash: function (t) {
+      return 'One player swaps between your team and ' + t + '. Swap back when the timer ends!';
+    }
+  }, {
+    id: 'freeze',
+    name: 'Time Freeze',
+    short: 'Freeze',
+    group: 'Positive',
+    color: '#5aa9c9',
+    desc: 'Freeze time for everyone — every other team stops where they are. Only the person who used it may keep moving.',
+    minutes: 5,
+    durText: 'Effect lasts 5 minutes',
+    targetLabel: 'Who is announcing the freeze? (host confirms)',
+    targetPh: 'e.g. Host announcement',
+    unleash: function () {
+      return 'TIME FROZEN! Every other team stops. Only the person who used it may move.';
+    }
+  }, {
+    id: 'skip',
+    name: 'Skip the Step',
+    short: 'Skip',
+    group: 'Positive',
+    color: '#e8b44a',
+    desc: 'Skip any one step of the game completely — no questions asked.',
+    minutes: 0,
+    durText: 'Instant — use once',
+    targetLabel: 'Which step are you skipping?',
+    targetPh: 'e.g. The current station task',
+    unleash: function (t) {
+      return 'Step skipped: ' + t + '. Move straight on!';
+    }
+  }, {
+    id: 'poison',
+    name: 'Poison',
+    short: 'Poison',
+    group: 'Attack',
+    color: '#a678d8',
+    desc: 'Poison another team — they cannot use their hands at all while it lasts.',
+    minutes: 3,
+    durText: 'Effect lasts 3 minutes',
+    targetLabel: 'Which team are you poisoning?',
+    targetPh: 'e.g. Team Eagles',
+    unleash: function (t) {
+      return t + ' is POISONED — no hands allowed until the timer ends!';
+    }
+  }, {
+    id: 'illusion',
+    name: 'Illusion',
+    short: 'Illusion',
+    group: 'Attack',
+    color: '#d86a92',
+    desc: 'Create a fake station somewhere in the game to distract and mislead the other teams.',
+    minutes: 0,
+    durText: 'Instant — use once',
+    targetLabel: 'Where is your fake station?',
+    targetPh: 'e.g. Near the main gate',
+    unleash: function (t) {
+      return 'Fake station planted: ' + t + '. Let the other teams waste their time!';
+    }
+  }, {
+    id: 'snap',
+    name: 'Infinity Snap',
+    short: 'Snap',
+    group: 'Attack',
+    color: '#e4572e',
+    desc: 'Capture any one specific person from another team. Mentors cannot be captured.',
+    minutes: 0,
+    durText: 'Instant — use once',
+    targetLabel: 'Who are you capturing? (not a mentor)',
+    targetPh: 'e.g. Ali from Team Eagles',
+    unleash: function (t) {
+      return t + ' has been CAPTURED by the Infinity Snap!';
+    }
+  }, {
+    id: 'doom',
+    name: "Doom's Blast",
+    short: 'Doom',
+    group: 'Special',
+    color: '#b03a2e',
+    desc: 'Temporarily knock down any one team — they must stop everything and stay down.',
+    minutes: 3,
+    durText: 'Effect lasts 3 minutes',
+    targetLabel: 'Which team gets the Doom\u2019s Blast?',
+    targetPh: 'e.g. Team Eagles',
+    unleash: function (t) {
+      return 'DOOM\u2019S BLAST! ' + t + ' is knocked down until the timer ends!';
+    }
+  }];
+  var powerById = {};
+  POWERS.forEach(function (p) {
+    powerById[p.id] = p;
+  });
+  var state = {
+    team: '',
+    spinsLeft: 1,
+    spinning: false,
+    wheelAngle: 0,
+    inventory: [],
+    effects: [],
+    quiz: null
+  };
+  function teamName() {
+    var v = $('teamName').value.trim();
+    return v || 'Your team';
+  }
+  var SEG = 360 / POWERS.length;
+  function buildWheel() {
+    var svg = $('wheel'),
+      cx = 200,
+      cy = 200,
+      r = 196,
+      html = '';
+    POWERS.forEach(function (p, i) {
+      var a0 = (i * SEG - 90) * Math.PI / 180;
+      var a1 = ((i + 1) * SEG - 90) * Math.PI / 180;
+      var x0 = cx + r * Math.cos(a0),
+        y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1),
+        y1 = cy + r * Math.sin(a1);
+      html += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="' + p.color + '" stroke="#160d06" stroke-width="3"/>';
+      var mid = (i * SEG + SEG / 2 - 90) * Math.PI / 180;
+      var tx = cx + r * 0.68 * Math.cos(mid),
+        ty = cy + r * 0.68 * Math.sin(mid);
+      var rot = i * SEG + SEG / 2;
+      if (rot > 90 && rot < 270) rot += 180;
+      html += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="#1c1107" font-size="21" font-weight="800" ' + 'text-anchor="middle" dominant-baseline="middle" transform="rotate(' + rot.toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + p.short + '</text>';
+    });
+    html += '<circle cx="200" cy="200" r="196" fill="none" stroke="#e8b44a" stroke-width="5"/>';
+    __tunnel.setInnerHTML(svg, html, "innerHTML");
+  }
+  buildWheel();
+  function updateSpinBtn() {
+    var btn = $('spinBtn');
+    if (state.spinning) {
+      btn.disabled = true;
+      btn.textContent = 'Spinning…';
+    } else if (state.spinsLeft > 0) {
+      btn.disabled = false;
+      btn.textContent = state.inventory.length ? 'Spin Again (extra spin)' : 'Spin the Wheel';
+    } else {
+      btn.disabled = true;
+      btn.textContent = 'Power claimed';
+    }
+  }
+  $('spinBtn').addEventListener('click', function () {
+    if (state.spinning || state.spinsLeft <= 0) return;
+    state.spinning = true;
+    state.spinsLeft--;
+    $('wonBox').classList.remove('show');
+    updateSpinBtn();
+    var idx = Math.floor(Math.random() * POWERS.length);
+    var power = POWERS[idx];
+    var jitter = (Math.random() - 0.5) * (SEG * 0.55);
+    var target = 360 * 6 - (idx * SEG + SEG / 2) + jitter;
+    var currentMod = (state.wheelAngle % 360 + 360) % 360;
+    var targetMod = (target % 360 + 360) % 360;
+    state.wheelAngle += 360 * 6 + (targetMod - currentMod + 360) % 360;
+    __tunnel.setStyle($('wheel'), "transform", 'rotate(' + state.wheelAngle + 'deg)');
+    var wait = reduced ? 60 : 5300;
+    setTimeout(function () {
+      state.spinning = false;
+      state.inventory.push({
+        powerId: power.id,
+        used: false
+      });
+      $('wonKicker').textContent = teamName() + ' won';
+      $('wonName').textContent = power.name;
+      $('wonDesc').textContent = power.desc;
+      $('wonDur').textContent = power.durText + ' · ' + power.group + ' power';
+      $('wonBox').classList.add('show');
+      $('spinNote').textContent = 'Your power is saved below in Superpowers — unleash it whenever the moment is right.';
+      $('navSpin').classList.add('done');
+      renderCatalog();
+      renderInventory();
+      updateSpinBtn();
+      updateQuizStart();
+      confetti(36);
+    }, wait);
+  });
+  $('extraSpinBtn').addEventListener('click', function () {
+    state.spinsLeft++;
+    updateSpinBtn();
+    $('spinNote').textContent = 'Secret Agent reward granted — your team has an extra spin. Head back to the wheel!';
+    document.getElementById('spin').scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth'
+    });
+  });
+  function renderCatalog() {
+    var owned = {};
+    state.inventory.forEach(function (it) {
+      owned[it.powerId] = true;
+    });
+    var groups = ['Positive', 'Attack', 'Special'];
+    var html = '';
+    groups.forEach(function (g) {
+      html += '<div class="group-title">' + g + (g === 'Special' ? ' power' : ' powers') + '</div><div class="power-grid">';
+      POWERS.filter(function (p) {
+        return p.group === g;
+      }).forEach(function (p) {
+        html += '<article class="power' + (owned[p.id] ? ' owned' : '') + '">' + '<span class="tag">' + (p.minutes ? p.minutes + ' min' : 'Instant') + '</span>' + '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' + '<div class="dur">' + p.durText + '</div>' + '<div class="yours">★ YOUR TEAM HAS THIS POWER</div></article>';
+      });
+      html += '</div>';
+    });
+    __tunnel.setInnerHTML($('powerCatalog'), html, "innerHTML");
+  }
+  function renderInventory() {
+    var list = $('inventoryList');
+    if (!state.inventory.length) {
+      __tunnel.setInnerHTML(list, '<div class="inv-empty">No power yet — spin the wheel above to claim your team\u2019s superpower.</div>', "innerHTML");
+      return;
+    }
+    __tunnel.setInnerHTML(list, '', "innerHTML");
+    state.inventory.forEach(function (it, i) {
+      var p = powerById[it.powerId];
+      var row = document.createElement('div');
+      row.className = 'inv-item';
+      var info = document.createElement('div');
+      info.className = 'info';
+      var b = document.createElement('b');
+      b.textContent = p.name;
+      var s = document.createElement('span');
+      s.textContent = it.used ? 'Already used' : p.durText + ' · ' + p.group + ' power';
+      info.appendChild(b);
+      info.appendChild(s);
+      row.appendChild(info);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn small' + (it.used ? ' ghost' : '');
+      btn.textContent = it.used ? 'Used' : 'Use on a team';
+      btn.disabled = it.used;
+      btn.addEventListener('click', function () {
+        openUse(i);
+      });
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+  }
+  var useIndex = -1;
+  function openUse(i) {
+    useIndex = i;
+    var p = powerById[state.inventory[i].powerId];
+    $('useTitle').textContent = 'Unleash ' + p.name;
+    $('useDesc').textContent = p.desc + ' (' + p.durText + '.) This uses up the power — there is no undo.';
+    $('useLabel').textContent = p.targetLabel;
+    var input = $('useTarget');
+    input.value = '';
+    input.placeholder = p.targetPh;
+    $('useBox').classList.add('show');
+    $('useBox').scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'center'
+    });
+    input.focus();
+  }
+  $('useCancel').addEventListener('click', function () {
+    $('useBox').classList.remove('show');
+    useIndex = -1;
+  });
+  $('useConfirm').addEventListener('click', function () {
+    if (useIndex < 0) return;
+    var item = state.inventory[useIndex];
+    var p = powerById[item.powerId];
+    var target = $('useTarget').value.trim();
+    if (!target) {
+      $('useTarget').classList.remove('shake');
+      void $('useTarget').offsetWidth;
+      $('useTarget').classList.add('shake');
+      $('useTarget').focus();
+      return;
+    }
+    item.used = true;
+    $('useBox').classList.remove('show');
+    useIndex = -1;
+    renderInventory();
+    addEffect(p, target);
+    $('navPowers').classList.add('done');
+  });
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2);
+  }
+  function addEffect(p, target) {
+    var box = document.createElement('div');
+    box.className = 'effect';
+    var clock = document.createElement('div');
+    clock.className = 'clock';
+    clock.textContent = p.minutes ? fmtClock(p.minutes * 60) : 'NOW';
+    var text = document.createElement('div');
+    var b = document.createElement('b');
+    b.textContent = p.name + ' unleashed by ' + teamName();
+    var s = document.createElement('span');
+    s.textContent = p.unleash(target);
+    text.appendChild(b);
+    text.appendChild(s);
+    box.appendChild(clock);
+    box.appendChild(text);
+    $('effects').prepend(box);
+    box.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'center'
+    });
+    if (p.minutes) {
+      state.effects.push({
+        power: p,
+        endsAt: Date.now() + p.minutes * 60000,
+        el: box,
+        clockEl: clock,
+        noteEl: s,
+        done: false
+      });
+    } else {
+      setTimeout(function () {
+        box.classList.add('done');
+        clock.textContent = 'Done';
+      }, 4000);
+    }
+  }
+  setInterval(function () {
+    var now = Date.now();
+    state.effects.forEach(function (e) {
+      if (e.done) return;
+      var left = (e.endsAt - now) / 1000;
+      if (left <= 0) {
+        e.done = true;
+        e.el.classList.add('done');
+        e.clockEl.textContent = 'Over';
+        e.noteEl.textContent = e.power.name + ' has worn off — play on!';
+      } else {
+        e.clockEl.textContent = fmtClock(left);
+      }
+    });
+  }, 250);
+  var QUESTIONS = [{
+    name: "The Talking Clock",
+    type: "Riddle",
+    q: "\u201CI have hands but I cannot clap. I have a face but I cannot smile. What am I?\u201D",
+    options: ["A mirror", "A clock", "A doll", "A photograph"],
+    answer: 1
+  }, {
+    name: "Spider Maths",
+    type: "Brain Question",
+    q: "Three spiders are sitting on a wall. How many legs do they have altogether?",
+    options: ["18 legs", "21 legs", "24 legs", "30 legs"],
+    answer: 2
+  }, {
+    name: "Letter Count",
+    type: "Brain Question",
+    q: "How many letters are there in the word MANZILEIN?",
+    options: ["9 letters", "7 letters", "8 letters", "10 letters"],
+    answer: 0
+  }, {
+    name: "The Team Chant",
+    type: "Brain Question",
+    q: "A short song that a team sings together, again and again, to cheer itself on is called a\u2026",
+    options: ["A whisper", "A solo", "A secret", "A chant"],
+    answer: 3
+  }, {
+    name: "Keys Without Doors",
+    type: "Riddle",
+    q: "\u201CI have many keys, but not one of them can open a door. What am I?\u201D",
+    options: ["A piano", "A keychain", "A lock", "A treasure chest"],
+    answer: 0
+  }, {
+    name: "The Missing Month",
+    type: "Brain Question",
+    q: "Which month of the year comes right after June?",
+    options: ["May", "July", "August", "April"],
+    answer: 1
+  }, {
+    name: "Nature Hunt",
+    type: "Brain Question",
+    q: "Which of these is NOT a natural thing you would find fallen on the ground?",
+    options: ["A leaf", "A stone", "A twig", "A plastic bottle"],
+    answer: 3
+  }, {
+    name: "Backward Count",
+    type: "Brain Question",
+    q: "Counting backwards from 20 \u2014 which number comes right after 14?",
+    options: ["15", "16", "13", "12"],
+    answer: 2
+  }, {
+    name: "The Runner",
+    type: "Riddle",
+    q: "\u201CI run all day but I never get tired, and I never leave my bed. What am I?\u201D",
+    options: ["A river", "A train", "A cheetah", "A clock"],
+    answer: 0
+  }, {
+    name: "Silent Statues",
+    type: "Brain Question",
+    q: "The whole team freezes like statues for one full minute. How many seconds is that?",
+    options: ["30 seconds", "60 seconds", "45 seconds", "100 seconds"],
+    answer: 1
+  }, {
+    name: "Colour Mix-Up",
+    type: "Brain Question",
+    q: "What colour do you get when you mix blue paint and yellow paint?",
+    options: ["Purple", "Orange", "Brown", "Green"],
+    answer: 3
+  }, {
+    name: "The Final Key",
+    type: "Final Riddle",
+    q: "\u201CThe more of me you take, the more you leave behind. What am I?\u201D",
+    options: ["Shadows", "Coins", "Footsteps", "Maps"],
+    answer: 2
+  }];
+  var LEVELS = [{
+    name: 'Level 1',
+    kicker: 'Level 1 of 3',
+    btn: 'Start Level 1 →',
+    text: 'The first four questions of the quiz. Settle in, read each one out loud, and decide together. Questions 1–4 of 12.'
+  }, {
+    name: 'Level 2',
+    kicker: 'Level 2 of 3',
+    btn: 'Start Level 2 →',
+    text: 'Level 1 cleared — four more questions in this level. Keep talking it over as a team. Questions 5–8 of 12.'
+  }, {
+    name: 'Final Level',
+    kicker: 'Final Level · 3 of 3',
+    btn: 'Start the Final Level →',
+    text: 'The last four questions — ending with Question 12, The Final Key. Your team needs 60% of all 12 questions correct to pass. Questions 9–12 of 12.'
+  }];
+  var TREASURE_LOCATION = 'Mini JK';
+  var TREASURE_CODE = 'HEa4tS';
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var quiz = null;
+  function updateQuizStart() {
+    if (quiz) return;
+    var hasPower = state.inventory.length > 0;
+    $('quizStartBtn').disabled = !hasPower;
+    $('quizStartNote').textContent = hasPower ? teamName() + ' has its superpower. Twelve questions, two attempts each — 8 correct to pass.' : 'Spin the wheel first to claim your superpower, then start the quiz.';
+  }
+  $('teamName').addEventListener('input', updateQuizStart);
+  function showOnly(id) {
+    ['quizStart', 'levelArea', 'qArea', 'punishArea', 'resultArea'].forEach(function (x) {
+      $(x).classList.toggle('hidden', x !== id);
+    });
+  }
+  $('quizStartBtn').addEventListener('click', function () {
+    quiz = {
+      idx: 0,
+      attempts: 0,
+      results: [],
+      locked: false,
+      codeAttempts: 0,
+      passed: false
+    };
+    state.quiz = quiz;
+    showLevel(0);
+  });
+  function showLevel(lvl) {
+    var L = LEVELS[lvl];
+    $('levelKicker').textContent = L.kicker;
+    $('levelTitle').textContent = L.name;
+    $('levelText').textContent = L.text;
+    $('levelBtn').textContent = L.btn;
+    showOnly('levelArea');
+  }
+  $('levelBtn').addEventListener('click', renderQuestion);
+  function solvedCount() {
+    return quiz.results.filter(function (r) {
+      return r === 'solved';
+    }).length;
+  }
+  function renderSegs() {
+    var html = '';
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var cls = '';
+      if (quiz.results[i] === 'solved') cls = 'ok';else if (quiz.results[i] === 'failed') cls = 'bad';else if (i === quiz.idx) cls = 'now';
+      html += '<i class="' + cls + '"></i>';
+    }
+    __tunnel.setInnerHTML($('segs'), html, "innerHTML");
+  }
+  function renderQuestion() {
+    var item = QUESTIONS[quiz.idx];
+    var lvl = LEVELS[Math.floor(quiz.idx / 4)];
+    quiz.attempts = 0;
+    quiz.locked = false;
+    $('qChip').textContent = lvl.name + ' · Question ' + (quiz.idx + 1) + ' of 12';
+    $('scoreChip').textContent = solvedCount() + ' correct so far';
+    renderSegs();
+    $('qName').textContent = item.name + ' · ' + item.type;
+    $('qText').textContent = item.q;
+    $('feedback').className = 'feedback';
+    $('nextBtn').classList.add('hidden');
+    $('attempts').textContent = '2 attempts for this question.';
+    var opts = $('opts');
+    __tunnel.setInnerHTML(opts, '', "innerHTML");
+    item.options.forEach(function (text, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      var letter = document.createElement('span');
+      letter.className = 'letter';
+      letter.textContent = LETTERS[i];
+      var label = document.createElement('span');
+      label.textContent = text;
+      btn.appendChild(letter);
+      btn.appendChild(label);
+      btn.addEventListener('click', function () {
+        pick(i, btn);
+      });
+      opts.appendChild(btn);
+    });
+    showOnly('qArea');
+  }
+  function pick(i, btn) {
+    if (!quiz || quiz.locked) return;
+    var item = QUESTIONS[quiz.idx];
+    var fb = $('feedback');
+    if (i === item.answer) {
+      quiz.locked = true;
+      quiz.results[quiz.idx] = 'solved';
+      btn.classList.add('correct');
+      disableOpts();
+      fb.className = 'feedback show good';
+      fb.textContent = quiz.attempts === 0 ? 'Correct — first try! Well done, ' + teamName() + '.' : 'Correct — second attempt, but you got there!';
+      $('attempts').textContent = '';
+      $('scoreChip').textContent = solvedCount() + ' correct so far';
+      renderSegs();
+      $('nextBtn').textContent = quiz.idx === QUESTIONS.length - 1 ? 'See the result →' : 'Next question →';
+      $('nextBtn').classList.remove('hidden');
+    } else {
+      quiz.attempts++;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      if (quiz.attempts >= 2) {
+        quiz.locked = true;
+        quiz.results[quiz.idx] = 'failed';
+        disableOpts();
+        fb.className = 'feedback show bad';
+        fb.textContent = 'Wrong again — this question is FAILED.';
+        $('attempts').textContent = '';
+        renderSegs();
+        setTimeout(startPunishment, reduced ? 300 : 1400);
+      } else {
+        fb.className = 'feedback show bad';
+        fb.textContent = 'Not quite — you stay on this question. One attempt left, think together!';
+        $('attempts').textContent = '1 attempt left for this question.';
+      }
+    }
+  }
+  function disableOpts() {
+    Array.prototype.forEach.call($('opts').children, function (b) {
+      b.disabled = true;
+    });
+  }
+  $('nextBtn').addEventListener('click', advance);
+  function advance() {
+    quiz.idx++;
+    if (quiz.idx >= QUESTIONS.length) {
+      showResult();
+      return;
+    }
+    if (quiz.idx % 4 === 0) {
+      showLevel(quiz.idx / 4);
+      return;
+    }
+    renderQuestion();
+  }
+  var punishTimer = null;
+  function startPunishment() {
+    showOnly('punishArea');
+    var total = 60,
+      left = total;
+    var btn = $('punishDoneBtn');
+    btn.disabled = true;
+    btn.textContent = 'Punishment complete →';
+    function draw() {
+      $('punishClock').textContent = fmtClock(left);
+      __tunnel.setStyle($('punishBar'), "width", left / total * 100 + '%');
+    }
+    draw();
+    clearInterval(punishTimer);
+    punishTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        left = 0;
+        draw();
+        clearInterval(punishTimer);
+        btn.disabled = false;
+        $('punishClock').textContent = 'Done!';
+      } else draw();
+    }, 1000);
+  }
+  $('punishDoneBtn').addEventListener('click', advance);
+  function showResult() {
+    var solved = solvedCount();
+    var failed = quiz.results.filter(function (r) {
+      return r === 'failed';
+    }).length;
+    var pct = Math.round(solved / QUESTIONS.length * 100);
+    quiz.passed = solved >= Math.ceil(QUESTIONS.length * 0.6);
+    $('resSolved').textContent = solved + ' / 12';
+    $('resPct').textContent = pct + '%';
+    $('resFailed').textContent = failed;
+    if (quiz.passed) {
+      $('resultTitle').textContent = 'PASSED';
+      __tunnel.setStyle($('resultTitle'), "color", '#b7ddab');
+      $('resultText').textContent = teamName() + ' answered ' + solved + ' of 12 questions correctly — that\u2019s ' + pct + '%, above the 60% pass mark. The treasure\u2019s location is now revealed for your team.';
+      $('treasurePlace').textContent = TREASURE_LOCATION;
+      $('passBlock').classList.remove('hidden');
+      $('failBlock').classList.add('hidden');
+      unlockCodeStep();
+      confetti(50);
+    } else {
+      $('resultTitle').textContent = 'FAIL';
+      __tunnel.setStyle($('resultTitle'), "color", '#ffb59a');
+      $('resultText').textContent = teamName() + ' answered ' + solved + ' of 12 questions correctly — that\u2019s ' + pct + '%, and the pass mark is 60% (at least 8 correct). The treasure\u2019s location stays hidden this time.';
+      $('passBlock').classList.add('hidden');
+      $('failBlock').classList.remove('hidden');
+    }
+    $('navQuiz').classList.add('done');
+    showOnly('resultArea');
+  }
+  function unlockCodeStep() {
+    $('codeLocked').classList.add('hidden');
+    $('codeArea').classList.remove('hidden');
+    $('codeAttempts').textContent = '2 attempts for the code.';
+  }
+  function tryCode() {
+    if (!quiz || !quiz.passed || quiz.codeAttempts >= 2) return;
+    var value = $('codeInput').value;
+    var fb = $('codeFeedback');
+    if (value === TREASURE_CODE) {
+      $('codeArea').classList.add('hidden');
+      $('unlockedArea').classList.remove('hidden');
+      $('unlockedText').textContent = teamName() + ' cracked the code. Claim the treasure and celebrate — ' + 'then head back to the Pavilion for the prize ceremony.';
+      $('navTreasure').classList.add('done');
+      confetti(90);
+      return;
+    }
+    quiz.codeAttempts++;
+    $('codeInput').classList.remove('shake');
+    void $('codeInput').offsetWidth;
+    $('codeInput').classList.add('shake');
+    if (quiz.codeAttempts >= 2) {
+      $('codeArea').classList.add('hidden');
+      $('codeFailArea').classList.remove('hidden');
+    } else {
+      fb.className = 'feedback show bad';
+      fb.textContent = 'Wrong code — check the capital and small letters. One attempt left!';
+      $('codeAttempts').textContent = '1 attempt left for the code.';
+      $('codeInput').select();
+    }
+  }
+  $('codeBtn').addEventListener('click', tryCode);
+  $('codeInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryCode();
+  });
+  function confetti(n) {
+    if (reduced) return;
+    var colors = ['#e8b44a', '#7fb069', '#5aa9c9', '#d86a92', '#e4572e', '#f7ead2'];
+    var box = document.createElement('div');
+    box.className = 'confetti';
+    for (var i = 0; i < n; i++) {
+      var piece = document.createElement('i');
+      __tunnel.setStyle(piece, "left", Math.random() * 100 + 'vw');
+      __tunnel.setStyle(piece, "background", colors[i % colors.length]);
+      __tunnel.setStyle(piece, "animationDuration", 2.2 + Math.random() * 1.8 + 's');
+      __tunnel.setStyle(piece, "animationDelay", Math.random() * 0.5 + 's');
+      box.appendChild(piece);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () {
+      box.remove();
+    }, 4800);
+  }
+  $('downloadBtn').addEventListener('click', function () {
+    var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], {
+      type: 'text/html'
+    });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    __tunnel.setUrlProp(a, "href", url);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 2000);
+  });
+  renderCatalog();
+  renderInventory();
+  updateSpinBtn();
+  updateQuizStart();
+})();</script>
+
+
+</body></html>
